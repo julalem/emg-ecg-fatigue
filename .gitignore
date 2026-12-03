@@ -1,0 +1,21 @@
+# Raw recordings (participant data) - never published
+data/raw/
+*.acq
+
+# Private files: participant code mapping, original annotations, old scripts
+private/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
