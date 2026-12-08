@@ -21,7 +21,7 @@ from scipy.signal import butter, filtfilt, iirnotch, welch, find_peaks
 # ─── PAGE CONFIG ─────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="EMG/ECG Fatigue Analyzer",
-    page_icon="⚡",
+    page_icon=":material/monitor_heart:",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -83,9 +83,9 @@ st.markdown("""
         border-top: 3px solid #9ca3af;
         margin-bottom: 8px;
     }
-    .kpi-card.red   { border-top-color: #ef4444; }
-    .kpi-card.green { border-top-color: #22c55e; }
-    .kpi-card.teal  { border-top-color: #14b8a6; }
+    .kpi-card.red   { border-top-color: #C44E52; }
+    .kpi-card.green { border-top-color: #55A868; }
+    .kpi-card.teal  { border-top-color: #4C72B0; }
     .kpi-label { font-size: 11px; color: #9ca3af !important; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 4px 0; }
     .kpi-value { font-size: 28px; font-weight: 700; color: #1e2248 !important; margin: 0; line-height: 1.1; }
     .kpi-unit  { font-size: 12px; color: #9ca3af !important; }
@@ -213,8 +213,8 @@ PLOT_LAYOUT = dict(
 )
 
 PALETTE = {
-    "P1": "#5b4cf5", "P2": "#f97316", "P3": "#ef4444",
-    "P4": "#14b8a6", "P5": "#22c55e", "P6": "#eab308", "P7": "#a855f7",
+    "P1": "#4C72B0", "P2": "#DD8452", "P3": "#55A868",
+    "P4": "#C44E52", "P5": "#8172B3", "P6": "#937860", "P7": "#DA8BC3",
 }
 
 # ─── DSP FUNCTIONS ───────────────────────────────────────────────────────────
@@ -392,7 +392,7 @@ with st.sidebar:
     st.markdown("""
     <div class="sidebar-logo">
         <div style="font-size:13px; font-weight:700; color:#1e2248; letter-spacing:0.04em;">
-            ⚡ EMG/ECG Fatigue Analyzer
+            EMG/ECG Fatigue Analyzer
         </div>
         <div style="font-size:11px; color:#9ca3af; margin-top:4px;">
             Wrocław University of Science and Technology · 2026
@@ -415,8 +415,8 @@ with st.sidebar:
     show_rpeaks     = st.checkbox("R-peaks on ECG", value=True)
 
     st.markdown('<p class="sidebar-section">Language</p>', unsafe_allow_html=True)
-    lang = st.radio("", ["🇬🇧 English", "🇵🇱 Polski"], label_visibility="collapsed")
-    PL = lang == "🇵🇱 Polski"
+    lang = st.radio("Language", ["English", "Polski"], label_visibility="collapsed")
+    PL = lang == "Polski"
 
     st.markdown('<p class="sidebar-section">About</p>', unsafe_allow_html=True)
     st.caption("EMG/ECG Fatigue Analyzer v1.0  \nJulia Garbera · PWr 2026  \nBIOPAC MP36")
@@ -424,15 +424,15 @@ with st.sidebar:
 # ─── HEADER ──────────────────────────────────────────────────────────────────
 col_title, col_badge = st.columns([6, 1])
 with col_title:
-    st.markdown("# ⚡ EMG/ECG Fatigue Analyzer")
+    st.markdown("# EMG/ECG Fatigue Analyzer")
     st.caption("Human-in-the-loop muscle fatigue analysis · Upload → Review → Export")
 
 st.markdown("---")
 
 if PL:
-    tab_labels = ["📂  Wgraj i wykryj", "✏️  Weryfikacja", "📊  Wyniki", "📈  Porównanie sesji", "📈  Dashboard", "ℹ️  Instrukcja"]
+    tab_labels = ["Wgraj i wykryj", "Weryfikacja", "Wyniki", "Porównanie sesji", "Dashboard", "Instrukcja"]
 else:
-    tab_labels = ["📂  Upload & Detect", "✏️  Review Contractions", "📊  Results", "📈  Session Comparison", "📈  Dashboard", "ℹ️  Instructions"]
+    tab_labels = ["Upload & Detect", "Review Contractions", "Results", "Session Comparison", "Dashboard", "Instructions"]
 
 tab_upload, tab_review, tab_results, tab_compare, tab_dashboard, tab_info = st.tabs(tab_labels)
 
@@ -453,11 +453,11 @@ with tab_upload:
     with col_info:
         st.markdown("### " + ("Oczekiwany format" if PL else "Expected format"))
         st.code("8 header lines\ntime[min]  EMG[mV]  ECG[mV]\n0.000000   0.123    0.456\n...", language="text")
-        st.caption("🗂 " + ("Wgraj 1–3 pliki. Każdy = jedna sesja." if PL else "Upload 1–3 files. Each file = one session."))
+        st.caption(("Wgraj 1–3 pliki. Każdy = jedna sesja." if PL else "Upload 1–3 files. Each file = one session."))
 
     if uploaded_files:
         if len(uploaded_files) > N_SESSIONS:
-            st.warning(f"Max {N_SESSIONS} files — only the first {N_SESSIONS} will be used.")
+            st.warning(f"Max {N_SESSIONS} files; only the first {N_SESSIONS} will be used.")
             uploaded_files = uploaded_files[:N_SESSIONS]
 
         # Reload files only when the set of uploaded files changes
@@ -498,7 +498,7 @@ with tab_upload:
 
         for s in st.session_state.sessions:
             dur = len(s["emg_raw"]) / FS
-            st.success(f"✓ **{s['label']}** — {s['file_name']} · {dur:.0f} s ({len(s['emg_raw']):,} {'próbek' if PL else 'samples'})")
+            st.success(f"**{s['label']}**: {s['file_name']} · {dur:.0f} s ({len(s['emg_raw']):,} {'próbek' if PL else 'samples'})")
 
     # Session selector (shown when >1 session loaded)
     sessions = st.session_state.sessions
@@ -534,7 +534,7 @@ with tab_upload:
 
         st.divider()
         sess_label = sessions[st.session_state.active_session]["label"] if sessions else ""
-        btn_label = f"🔍 {'Uruchom wykrywanie skurczów' if PL else 'Run contraction detection'}" + (f" — {sess_label}" if sess_label else "")
+        btn_label = f"{'Uruchom wykrywanie skurczów' if PL else 'Run contraction detection'}" + (f" ({sess_label})" if sess_label else "")
         if st.button(btn_label, type="primary", use_container_width=True):
             with st.spinner("Wykrywanie skurczów…" if PL else "Detecting contractions…"):
                 segs, thresholds, smooth, bin_s = detect_segments(
@@ -569,8 +569,8 @@ with tab_upload:
                 st.warning("Nie wykryto skurczów. Spróbuj obniżyć próg T_on." if PL else "No contractions detected. Try lowering T_on threshold.")
             else:
                 next_tab = "Weryfikacja" if PL else "Review Contractions"
-                st.success(f"✓ Wykryto **{n} skurcz{'e' if 2<=n<=4 else 'ów' if n>=5 else ''}** → przejdź do **{next_tab}**" if PL else
-                           f"✓ Detected **{n} contraction{'s' if n != 1 else ''}** → go to **{next_tab}** tab")
+                st.success(f"Wykryto **{n} skurcz{'e' if 2<=n<=4 else 'ów' if n>=5 else ''}** → przejdź do **{next_tab}**" if PL else
+                           f"Detected **{n} contraction{'s' if n != 1 else ''}** → go to **{next_tab}** tab")
 
 # ═══════════════════════════════════════════════════════════════
 # TAB 2 - REVIEW
@@ -581,7 +581,7 @@ with tab_review:
     if len(sessions) > 1:
         sel_labels = [s["label"] for s in sessions]
         active_idx = st.radio(
-            "🗂 " + ("Sesja:" if PL else "Session:"),
+            ("Sesja:" if PL else "Session:"),
             sel_labels, horizontal=True,
             index=st.session_state.active_session,
         )
@@ -626,10 +626,10 @@ with tab_review:
         ecg_ds = ecg_f[::ds]
 
         fig.add_trace(go.Scatter(x=t_ds, y=emg_ds, mode="lines",
-                                 line=dict(color="#5b4cf5", width=0.8),
+                                 line=dict(color="#4C72B0", width=0.8),
                                  name="EMG", hoverinfo="skip"), row=1, col=1)
         fig.add_trace(go.Scatter(x=t_ds, y=ecg_ds, mode="lines",
-                                 line=dict(color="#ef4444", width=0.8),
+                                 line=dict(color="#C44E52", width=0.8),
                                  name="ECG", hoverinfo="skip"), row=2, col=1)
 
         if show_envelope and "smooth" in st.session_state:
@@ -637,28 +637,30 @@ with tab_review:
             bin_s  = st.session_state.bin_s
             t_env  = np.arange(len(smooth)) * bin_s
             fig.add_trace(go.Scatter(x=t_env, y=smooth, mode="lines",
-                                     line=dict(color="#f97316", width=1.5, dash="dot"),
+                                     line=dict(color="#DD8452", width=2),
                                      name="RMS envelope", opacity=0.9), row=1, col=1)
 
         if show_thresholds and "thresholds" in st.session_state:
             T_on_v, T_off_v, _ = st.session_state.thresholds
-            for val, label, color in [(T_on_v, "T_on", "#22c55e"), (T_off_v, "T_off", "#eab308")]:
+            for val, label, color, pos in [(T_on_v, "T_on", "#55A868", "top left"),
+                                           (T_off_v, "T_off", "#8172B3", "bottom left")]:
                 fig.add_hline(y=val, line=dict(color=color, width=1, dash="dash"),
-                              annotation_text=label, annotation_position="right",
+                              annotation_text=label, annotation_position=pos,
+                              annotation_font=dict(color=color, size=11),
                               row=1, col=1)
 
         for i, seg in enumerate(st.session_state.user_segs):
             if not seg["active"]:
                 continue
-            color = "rgba(91,76,245,0.10)"
+            color = "rgba(76,114,176,0.10)"
             for row in [1, 2]:
                 fig.add_vrect(x0=seg["start"], x1=seg["end"],
                               fillcolor=color, line_width=0,
                               row=row, col=1)
             mid = (seg["start"] + seg["end"]) / 2
-            fig.add_annotation(x=mid, y=1.05, xref="x", yref="paper",
-                                text=f"#{i+1}", showarrow=False,
-                                font=dict(size=10, color="#5b4cf5"))
+            fig.add_annotation(x=mid, y=0.98, xref="x", yref="y domain",
+                                yanchor="top", text=f"#{i+1}", showarrow=False,
+                                font=dict(size=11, color="#1e2248"))
 
         if show_rpeaks:
             hrv_full = compute_hrv(ecg_f)
@@ -666,7 +668,7 @@ with tab_review:
                 pk = hrv_full["peaks"]
                 fig.add_trace(go.Scatter(
                     x=t[pk], y=ecg_f[pk], mode="markers",
-                    marker=dict(symbol="x", size=5, color="#ef4444"),
+                    marker=dict(symbol="x", size=5, color="#1e2248"),
                     name="R-peaks"), row=2, col=1)
 
         fig.update_layout(
@@ -682,7 +684,7 @@ with tab_review:
         st.plotly_chart(fig, use_container_width=True, config={"scrollZoom": True})
 
         st.divider()
-        st.markdown("### ✏️ " + ("Korekta granic skurczów" if PL else "Correct contraction boundaries"))
+        st.markdown("### " + ("Korekta granic skurczów" if PL else "Correct contraction boundaries"))
         st.caption("Dostosuj czas początku/końca lub dezaktywuj fałszywe detekcje." if PL else
                    "Adjust start/end times or disable false positives.")
 
@@ -690,8 +692,8 @@ with tab_review:
 
         sid = st.session_state.active_session
         for i, seg in enumerate(st.session_state.user_segs):
-            label_active = "✅ aktywny" if PL else "✅ active"
-            label_disabled = "❌ wyłączony" if PL else "❌ disabled"
+            label_active = "· aktywny" if PL else "· active"
+            label_disabled = "· wyłączony" if PL else "· disabled"
             with st.expander(
                 f"{'Skurcz' if PL else 'Contraction'} #{i+1}  |  "
                 f"{seg['start']:.1f} – {seg['end']:.1f} s  "
@@ -729,10 +731,10 @@ with tab_review:
                                          subplot_titles=("EMG", "ECG"))
                 ds2 = max(1, len(t_seg) // 5000)
                 fig_mini.add_trace(go.Scatter(x=t_seg[::ds2], y=seg_emg[::ds2],
-                                              line=dict(color="#5b4cf5", width=1),
+                                              line=dict(color="#4C72B0", width=1),
                                               showlegend=False), row=1, col=1)
                 fig_mini.add_trace(go.Scatter(x=t_seg[::ds2], y=seg_ecg[::ds2],
-                                              line=dict(color="#ef4444", width=1),
+                                              line=dict(color="#C44E52", width=1),
                                               showlegend=False), row=2, col=1)
                 fig_mini.update_layout(
                     height=250,
@@ -744,7 +746,7 @@ with tab_review:
                                 config={"displayModeBar": False})
 
         st.divider()
-        add_label = "➕ Dodaj skurcz ręcznie" if PL else "➕ Add custom contraction"
+        add_label = "Dodaj skurcz ręcznie" if PL else "Add custom contraction"
         with st.expander(add_label):
             st.caption("Użyj tej opcji jeśli algorytm pominął skurcz widoczny na wykresie." if PL else
                        "Use this if the algorithm missed a contraction visible on the chart.")
@@ -759,7 +761,7 @@ with tab_review:
                 st.rerun()
 
         st.divider()
-        btn_compute = "⚡ Oblicz metryki dla aktywnych skurczów" if PL else "⚡ Compute metrics for all active contractions"
+        btn_compute = "Oblicz metryki dla aktywnych skurczów" if PL else "Compute metrics for all active contractions"
         if st.button(btn_compute, type="primary", use_container_width=True):
             st.session_state.computed = False
             with st.spinner("Obliczanie ΔMF + HRV…" if PL else "Computing ΔMF + HRV…"):
@@ -798,15 +800,15 @@ with tab_review:
                     sessions[idx]["metrics"]  = metrics
                     sessions[idx]["computed"] = True
             next_tab = "Wyniki" if PL else "Results"
-            st.success(f"✓ Obliczono metryki dla {len(metrics)} skurczów → przejdź do **{next_tab}**" if PL else
-                       f"✓ Computed metrics for {len(metrics)} contractions → see **{next_tab}** tab")
+            st.success(f"Obliczono metryki dla {len(metrics)} skurczów → przejdź do **{next_tab}**" if PL else
+                       f"Computed metrics for {len(metrics)} contractions → see **{next_tab}** tab")
 
 # ═══════════════════════════════════════════════════════════════
 # TAB 3 - RESULTS
 # ═══════════════════════════════════════════════════════════════
 with tab_results:
     if not st.session_state.computed or not st.session_state.metrics:
-        st.info("Compute metrics first (Tab 2 → '⚡ Compute metrics' button).")
+        st.info("Compute metrics first (Tab 2 → 'Compute metrics' button).")
     else:
         metrics = st.session_state.metrics
         df = pd.DataFrame(metrics)
@@ -835,7 +837,7 @@ with tab_results:
             <p class="kpi-value">{mean_rmssd:.1f}<span class="kpi-unit"> ms</span></p>
         </div>""", unsafe_allow_html=True)
         col4.markdown(f"""<div class="kpi-card">
-            <p class="kpi-label">Fatigue contractions</p>
+            <p class="kpi-label">Contractions with ΔMF &lt; 0</p>
             <p class="kpi-value">{fatigue_n}<span class="kpi-unit"> / {len(df)}</span></p>
         </div>""", unsafe_allow_html=True)
 
@@ -844,8 +846,8 @@ with tab_results:
         # ── CHARTS ───────────────────────────────────────────
         col_chart, col_table = st.columns([3, 2])
         with col_chart:
-            st.markdown("**ΔMF across contractions (fatigue trend)**")
-            colors = ["#ef4444" if v < 0 else "#22c55e" for v in df["delta_mf"]]
+            st.markdown("**ΔMF across contractions**")
+            colors = ["#C44E52" if v < 0 else "#55A868" for v in df["delta_mf"]]
             fig_dmf = go.Figure()
             fig_dmf.add_trace(go.Bar(
                 x=[f"#{r}" for r in df["contraction"]],
@@ -862,6 +864,7 @@ with tab_results:
                 yaxis_title="ΔMF [%]",
                 xaxis_title="Contraction",
             )
+            fig_dmf.update_xaxes(type="category")
             st.plotly_chart(fig_dmf, use_container_width=True,
                             config={"displayModeBar": False})
 
@@ -870,13 +873,13 @@ with tab_results:
             fig_mf.add_trace(go.Scatter(
                 x=[f"#{r}" for r in df["contraction"]],
                 y=df["mf_start"], mode="lines+markers",
-                name="MF start", line=dict(color="#5b4cf5", width=2),
+                name="MF start", line=dict(color="#4C72B0", width=2),
                 marker=dict(size=8),
             ))
             fig_mf.add_trace(go.Scatter(
                 x=[f"#{r}" for r in df["contraction"]],
                 y=df["mf_end"], mode="lines+markers",
-                name="MF end", line=dict(color="#ef4444", width=2, dash="dot"),
+                name="MF end", line=dict(color="#C44E52", width=2, dash="dot"),
                 marker=dict(size=8),
             ))
             fig_mf.update_layout(
@@ -884,8 +887,10 @@ with tab_results:
                 height=260,
                 yaxis_title="Median Frequency [Hz]",
                 xaxis_title="Contraction",
-                legend=dict(x=0.75, y=1, bgcolor="rgba(255,255,255,0.8)"),
+                legend=dict(orientation="h", x=0, y=1.02, yanchor="bottom", bgcolor="rgba(255,255,255,0.8)"),
+                margin=dict(l=60, r=20, t=50, b=40),
             )
+            fig_mf.update_xaxes(type="category")
             st.plotly_chart(fig_mf, use_container_width=True,
                             config={"displayModeBar": False})
 
@@ -899,13 +904,14 @@ with tab_results:
             def color_dmf(val):
                 try:
                     v = float(val)
-                    if v < -10: return "color: #ef4444; font-weight:bold"
-                    if v < 0:   return "color: #f97316"
-                    return "color: #22c55e"
+                    if v < -10: return "color: #C44E52; font-weight:bold"
+                    if v < 0:   return "color: #DD8452"
+                    return "color: #55A868"
                 except: return ""
 
-            styled = display_df.style.map(color_dmf, subset=["ΔMF [%]"])
-            st.dataframe(styled, use_container_width=True, height=380)
+            styled = (display_df.style.map(color_dmf, subset=["ΔMF [%]"])
+                      .format(precision=1))
+            st.dataframe(styled, use_container_width=True, hide_index=True)
 
             if df["RMSSD"].notna().any():
                 st.markdown("**HR & RMSSD per contraction**")
@@ -913,20 +919,21 @@ with tab_results:
                 fig_hrv.add_trace(go.Bar(
                     x=[f"#{r}" for r in df["contraction"]],
                     y=df["HR"], name="HR [bpm]",
-                    marker_color="#c7d2fe", marker_line_width=0, opacity=0.9,
+                    marker_color="#c9d3e6", marker_line_width=0, opacity=0.9,
                 ), secondary_y=False)
                 fig_hrv.add_trace(go.Scatter(
                     x=[f"#{r}" for r in df["contraction"]],
                     y=df["RMSSD"], name="RMSSD [ms]",
-                    line=dict(color="#5b4cf5", width=2),
+                    line=dict(color="#4C72B0", width=2),
                     mode="lines+markers", marker=dict(size=7),
                 ), secondary_y=True)
                 fig_hrv.update_layout(
                     **PLOT_LAYOUT,
                     height=260,
-                    margin=dict(l=40, r=50, t=20, b=40),
-                    legend=dict(x=0.5, y=1.1, orientation="h", bgcolor="rgba(255,255,255,0.8)"),
+                    margin=dict(l=40, r=50, t=50, b=40),
+                    legend=dict(x=0, y=1.2, orientation="h", bgcolor="rgba(255,255,255,0.8)"),
                 )
+                fig_hrv.update_xaxes(type="category", title_text="Contraction")
                 fig_hrv.update_yaxes(title_text="HR [bpm]", secondary_y=False, gridcolor="#f0f0f5")
                 fig_hrv.update_yaxes(title_text="RMSSD [ms]", secondary_y=True)
                 st.plotly_chart(fig_hrv, use_container_width=True,
@@ -938,7 +945,7 @@ with tab_results:
 
         csv_bytes = df.to_csv(index=False, sep=";").encode("utf-8-sig")
         col_exp1.download_button(
-            "⬇️ Download results CSV",
+            "Download results CSV",
             csv_bytes,
             file_name=f"results_{st.session_state.file_name.replace('.txt','')}.csv",
             mime="text/csv",
@@ -951,7 +958,7 @@ with tab_results:
         bounds_df = pd.DataFrame(bounds_rows[1:], columns=bounds_rows[0])
         bounds_bytes = bounds_df.to_csv(index=False, sep=";").encode("utf-8-sig")
         col_exp2.download_button(
-            "⬇️ Download verified boundaries",
+            "Download verified boundaries",
             bounds_bytes,
             file_name=f"boundaries_{st.session_state.file_name.replace('.txt','')}.csv",
             mime="text/csv",
@@ -968,19 +975,19 @@ with tab_compare:
 
     if len(computed_sessions) < 2:
         if not sessions:
-            st.info("📂 " + ("Wgraj co najmniej 2 pliki w Tab 1, wykryj skurcze i oblicz metryki." if PL else
+            st.info(("Wgraj co najmniej 2 pliki w Tab 1, wykryj skurcze i oblicz metryki." if PL else
                               "Upload at least 2 files in Tab 1, detect contractions and compute metrics."))
         else:
             ready = sum(1 for s in sessions if s.get("computed"))
             st.info(("Obliczone metryki" if PL else "Computed metrics") +
                     f": **{ready}/{len(sessions)}** " +
-                    ("sesji. Uruchom '⚡ Oblicz metryki' dla każdej sesji." if PL else
-                     "sessions. Run '⚡ Compute metrics' for each session."))
+                    ("sesji. Uruchom 'Oblicz metryki' dla każdej sesji." if PL else
+                     "sessions. Run 'Compute metrics' for each session."))
     else:
-        st.markdown("### 📈 " + ("Porównanie sesji" if PL else "Session Comparison"))
+        st.markdown("### " + ("Porównanie sesji" if PL else "Session Comparison"))
         labels = [s["label"] + f" ({s['file_name']})" for s in computed_sessions]
 
-        COMP_COLORS = ["#4E79A7", "#F28E2B", "#E15759"]
+        COMP_COLORS = ["#4C72B0", "#DD8452", "#55A868"]
 
         # --- ΔMF trend across contractions ---
         st.markdown("#### " + ("Trend ΔMF w kolejnych skurczach" if PL else "ΔMF Trend Across Contractions"))
@@ -1001,6 +1008,7 @@ with tab_compare:
             ))
         fig_dmf.add_hline(y=0, line_dash="dash", line_color="gray", line_width=1)
         fig_dmf.update_layout(
+            **PLOT_LAYOUT,
             xaxis_title="Contraction #",
             yaxis_title="ΔMF [%]",
             legend_title="Session",
@@ -1008,6 +1016,7 @@ with tab_compare:
             margin=dict(t=20, b=40),
             hovermode="x unified",
         )
+        fig_dmf.update_xaxes(dtick=1)
         st.plotly_chart(fig_dmf, use_container_width=True)
 
         # --- HR & RMSSD per contraction ---
@@ -1032,8 +1041,12 @@ with tab_compare:
                     line=dict(color=color, width=2, dash="dot"), marker=dict(size=7),
                     showlegend=False,
                 ), row=1, col=2)
-        fig_hr.update_xaxes(title_text="Contraction #")
-        fig_hr.update_layout(height=360, margin=dict(t=40, b=40),
+        fig_hr.update_xaxes(title_text="Contraction #", dtick=1,
+                            gridcolor="#f0f0f5", linecolor="#e8ecf4")
+        fig_hr.update_yaxes(gridcolor="#f0f0f5", linecolor="#e8ecf4")
+        fig_hr.update_layout(plot_bgcolor="#ffffff", paper_bgcolor="#ffffff",
+                             font=PLOT_LAYOUT["font"],
+                             height=360, margin=dict(t=40, b=40),
                              legend_title="Session", hovermode="x unified")
         st.plotly_chart(fig_hr, use_container_width=True)
 
@@ -1044,11 +1057,15 @@ with tab_compare:
             df_s = pd.DataFrame(s["metrics"])
             row = {"Session": s["label"], "File": s["file_name"],
                    "Contractions": len(df_s)}
-            for col in ["delta_mf", "HR", "RMSSD", "mf_start", "mf_end"]:
+            names = {"delta_mf": "Mean ΔMF [%]", "HR": "Mean HR [bpm]",
+                     "RMSSD": "Mean RMSSD [ms]", "mf_start": "Mean MF start [Hz]",
+                     "mf_end": "Mean MF end [Hz]"}
+            for col, name in names.items():
                 if col in df_s.columns:
-                    row[f"Mean {col}"] = round(df_s[col].mean(), 2)
+                    row[name] = round(df_s[col].mean(), 1)
             summary_rows.append(row)
-        st.dataframe(pd.DataFrame(summary_rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(summary_rows).style.format(precision=1),
+                     use_container_width=True, hide_index=True)
 
         # --- export combined CSV ---
         combined_dfs = []
@@ -1059,7 +1076,7 @@ with tab_compare:
             combined_dfs.append(df_s)
         combined_df = pd.concat(combined_dfs, ignore_index=True)
         st.download_button(
-            "⬇️ " + ("Pobierz CSV wszystkich sesji" if PL else "Download combined sessions CSV"),
+            ("Pobierz CSV wszystkich sesji" if PL else "Download combined sessions CSV"),
             combined_df.to_csv(index=False, sep=";").encode("utf-8-sig"),
             file_name="all_sessions_comparison.csv",
             mime="text/csv",
@@ -1070,7 +1087,7 @@ with tab_compare:
 # TAB 5 - DASHBOARD (multi-participant)
 # ═══════════════════════════════════════════════════════════════
 with tab_dashboard:
-    st.markdown("### 📈 Multi-participant Dashboard")
+    st.markdown("### Multi-participant Dashboard")
     st.caption("Upload a combined results CSV (same format as exported from Results tab)")
 
     dash_file = st.file_uploader("Upload all_results.csv", type=["csv"],
@@ -1187,35 +1204,35 @@ with tab_dashboard:
 # ═══════════════════════════════════════════════════════════════
 with tab_info:
     if PL:
-        st.markdown("## ℹ️ Jak korzystać z aplikacji")
+        st.markdown("## Jak korzystać z aplikacji")
         st.markdown("""
 <div class="section-card">
-<h3>🎯 O narzędziu</h3>
+<h3>O narzędziu</h3>
 <p>Aplikacja służy do analizy zmęczenia mięśniowego na podstawie sygnałów <strong>EMG</strong> (elektromiografia) i <strong>ECG</strong> (elektrokardiografia) zarejestrowanych urządzeniem <strong>BIOPAC MP36</strong>.</p>
 <p>Łączy automatyczne wykrywanie skurczów z manualną weryfikacją - tzw. <em>human-in-the-loop</em> - co zapewnia wysoką wiarygodność wyników mimo małej próby badawczej.</p>
 </div>
 """, unsafe_allow_html=True)
 
-        st.markdown("### 📋 Krok po kroku")
+        st.markdown("### Krok po kroku")
         steps = [
-            ("1️⃣ Wgraj plik", "📂 Wgraj i wykryj",
+            ("1. Wgraj plik", "Wgraj i wykryj",
              "Wgraj plik .txt z BIOPAC MP36. Plik powinien mieć 8 linii nagłówka, następnie kolumny: czas, EMG, ECG (rozdzielone tabulatorem). Aplikacja automatycznie filtruje sygnały: EMG → pasmowo 20–450 Hz, ECG → pasmowo 0,5–35 Hz + filtr wycięcia 50 Hz."),
-            ("2️⃣ Ustaw parametry", "⚙️ Pasek boczny",
-             "W lewym pasku ustaw progi detekcji T_on i T_off (procent amplitudy sygnału), minimalny i maksymalny czas skurczu oraz minimalną przerwę między skurczami. Następnie kliknij 🔍 Uruchom wykrywanie skurczów."),
-            ("3️⃣ Zweryfikuj skurcze", "✏️ Weryfikacja",
+            ("2. Ustaw parametry", "Pasek boczny",
+             "W lewym pasku ustaw progi detekcji T_on i T_off (procent amplitudy sygnału), minimalny i maksymalny czas skurczu oraz minimalną przerwę między skurczami. Następnie kliknij Uruchom wykrywanie skurczów."),
+            ("3. Zweryfikuj skurcze", "Weryfikacja",
              "Sprawdź wykryte skurcze na wykresie. Każdy skurcz jest zaznaczony niebieskim obszarem z numerem. W sekcji poniżej możesz korygować czas początku i końca każdego skurczu oraz dezaktywować fałszywe detekcje. Każdy skurcz ma podgląd miniwykresu EMG i ECG."),
-            ("4️⃣ Oblicz metryki", "⚡ Przycisk na dole",
-             "Po weryfikacji kliknij ⚡ Oblicz metryki. Aplikacja oblicza: ΔMF (zmiana częstotliwości mediany EMG - wskaźnik zmęczenia), RMS (amplituda sygnału EMG), HR (tętno), RMSSD i SDNN (parametry zmienności rytmu serca)."),
-            ("5️⃣ Analizuj wyniki", "📊 Wyniki",
+            ("4. Oblicz metryki", "Przycisk na dole",
+             "Po weryfikacji kliknij Oblicz metryki. Aplikacja oblicza: ΔMF (zmiana częstotliwości mediany EMG - wskaźnik zmęczenia), RMS (amplituda sygnału EMG), HR (tętno), RMSSD i SDNN (parametry zmienności rytmu serca)."),
+            ("5. Analizuj wyniki", "Wyniki",
              "Wyniki widoczne są w tabeli i na wykresach. ΔMF < 0 oznacza zmęczenie mięśnia. Eksportuj dane jako CSV przyciskami na dole strony."),
-            ("6️⃣ Dashboard", "📈 Dashboard",
+            ("6. Dashboard", "Dashboard",
              "Wgraj zbiorczy plik CSV z wynikami wielu uczestników (format: participant, measurement, contraction, delta_mf, RMSSD…). Dashboard porównuje uczestników i wizualizuje trendy zmęczenia."),
         ]
         for title, location, desc in steps:
             with st.expander(f"{title} - _{location}_"):
                 st.write(desc)
 
-        st.markdown("### 📐 Metryki - definicje")
+        st.markdown("### Metryki - definicje")
         col1, col2 = st.columns(2)
         with col1:
             st.markdown("""
@@ -1241,35 +1258,35 @@ Odchylenie standardowe interwałów RR - ogólna miara zmienności rytmu serca.
 """)
 
     else:
-        st.markdown("## ℹ️ How to use this tool")
+        st.markdown("## How to use this tool")
         st.markdown("""
 <div class="section-card">
-<h3>🎯 About</h3>
+<h3>About</h3>
 <p>This app analyzes muscle fatigue from <strong>EMG</strong> (electromyography) and <strong>ECG</strong> (electrocardiography) signals recorded with <strong>BIOPAC MP36</strong>.</p>
 <p>It combines automatic contraction detection with manual verification - a <em>human-in-the-loop</em> approach - ensuring reliable results even with a small sample size.</p>
 </div>
 """, unsafe_allow_html=True)
 
-        st.markdown("### 📋 Step by step")
+        st.markdown("### Step by step")
         steps = [
-            ("1️⃣ Upload file", "📂 Upload & Detect tab",
+            ("1. Upload file", "Upload & Detect tab",
              "Upload a .txt file from BIOPAC MP36. The file must have 8 header lines, then columns: time, EMG, ECG (tab-separated). The app automatically filters signals: EMG → bandpass 20–450 Hz, ECG → bandpass 0.5–35 Hz + 50 Hz notch filter."),
-            ("2️⃣ Set parameters", "⚙️ Sidebar",
-             "In the left sidebar, set detection thresholds T_on and T_off (fraction of signal amplitude), minimum and maximum contraction duration, and minimum rest between contractions. Then click 🔍 Run contraction detection."),
-            ("3️⃣ Verify contractions", "✏️ Review Contractions tab",
+            ("2. Set parameters", "Sidebar",
+             "In the left sidebar, set detection thresholds T_on and T_off (fraction of signal amplitude), minimum and maximum contraction duration, and minimum rest between contractions. Then click Run contraction detection."),
+            ("3. Verify contractions", "Review Contractions tab",
              "Check the detected contractions on the timeline chart. Each contraction is highlighted in blue with a number. Below, you can correct the start/end time of each contraction and disable false detections. Each contraction has a mini EMG+ECG preview."),
-            ("4️⃣ Compute metrics", "⚡ Button at the bottom",
-             "After verification, click ⚡ Compute metrics. The app calculates: ΔMF (median frequency change - fatigue index), RMS (EMG amplitude), HR (heart rate), RMSSD and SDNN (heart rate variability)."),
-            ("5️⃣ Analyze results", "📊 Results tab",
+            ("4. Compute metrics", "Button at the bottom",
+             "After verification, click Compute metrics. The app calculates: ΔMF (median frequency change - fatigue index), RMS (EMG amplitude), HR (heart rate), RMSSD and SDNN (heart rate variability)."),
+            ("5. Analyze results", "Results tab",
              "Results are shown in a table and charts. ΔMF < 0 indicates muscle fatigue. Export data as CSV using the buttons at the bottom."),
-            ("6️⃣ Dashboard", "📈 Dashboard tab",
+            ("6. Dashboard", "Dashboard tab",
              "Upload a combined CSV with results from multiple participants (columns: participant, measurement, contraction, delta_mf, RMSSD…). The dashboard compares participants and visualizes fatigue trends."),
         ]
         for title, location, desc in steps:
             with st.expander(f"{title} - _{location}_"):
                 st.write(desc)
 
-        st.markdown("### 📐 Metrics - definitions")
+        st.markdown("### Metrics - definitions")
         col1, col2 = st.columns(2)
         with col1:
             st.markdown("""
