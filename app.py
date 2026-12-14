@@ -1209,7 +1209,7 @@ with tab_info:
 <div class="section-card">
 <h3>O narzędziu</h3>
 <p>Aplikacja służy do analizy zmęczenia mięśniowego na podstawie sygnałów <strong>EMG</strong> (elektromiografia) i <strong>ECG</strong> (elektrokardiografia) zarejestrowanych urządzeniem <strong>BIOPAC MP36</strong>.</p>
-<p>Łączy automatyczne wykrywanie skurczów z manualną weryfikacją - tzw. <em>human-in-the-loop</em> - co zapewnia wysoką wiarygodność wyników mimo małej próby badawczej.</p>
+<p>Łączy automatyczne wykrywanie skurczów z manualną weryfikacją - tzw. <em>human-in-the-loop</em> - co pozwala poprawić błędy automatycznej detekcji przed obliczeniem cech.</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -1224,7 +1224,7 @@ with tab_info:
             ("4. Oblicz metryki", "Przycisk na dole",
              "Po weryfikacji kliknij Oblicz metryki. Aplikacja oblicza: ΔMF (zmiana częstotliwości mediany EMG - wskaźnik zmęczenia), RMS (amplituda sygnału EMG), HR (tętno), RMSSD i SDNN (parametry zmienności rytmu serca)."),
             ("5. Analizuj wyniki", "Wyniki",
-             "Wyniki widoczne są w tabeli i na wykresach. ΔMF < 0 oznacza zmęczenie mięśnia. Eksportuj dane jako CSV przyciskami na dole strony."),
+             "Wyniki widoczne są w tabeli i na wykresach. ΔMF < 0 może wskazywać na zmęczenie; wynik pojedynczego skurczu należy interpretować ostrożnie. Eksportuj dane jako CSV przyciskami na dole strony."),
             ("6. Dashboard", "Dashboard",
              "Wgraj zbiorczy plik CSV z wynikami wielu uczestników (format: participant, measurement, contraction, delta_mf, RMSSD…). Dashboard porównuje uczestników i wizualizuje trendy zmęczenia."),
         ]
@@ -1239,7 +1239,7 @@ with tab_info:
 **ΔMF (Delta Median Frequency)**
 Zmiana częstotliwości mediany sygnału EMG między początkiem a końcem skurczu:
 `ΔMF = (MF_end − MF_start) / MF_start × 100%`
-Wartość ujemna → zmęczenie mięśnia.
+Wartość ujemna może wskazywać na zmęczenie.
 
 **RMS (Root Mean Square)**
 Miara amplitudy sygnału EMG - odzwierciedla poziom aktywacji mięśnia.
@@ -1263,7 +1263,7 @@ Odchylenie standardowe interwałów RR - ogólna miara zmienności rytmu serca.
 <div class="section-card">
 <h3>About</h3>
 <p>This app analyzes muscle fatigue from <strong>EMG</strong> (electromyography) and <strong>ECG</strong> (electrocardiography) signals recorded with <strong>BIOPAC MP36</strong>.</p>
-<p>It combines automatic contraction detection with manual verification - a <em>human-in-the-loop</em> approach - ensuring reliable results even with a small sample size.</p>
+<p>It combines automatic contraction detection with manual verification - a <em>human-in-the-loop</em> approach - so that detection errors can be corrected before the features are computed.</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -1278,7 +1278,7 @@ Odchylenie standardowe interwałów RR - ogólna miara zmienności rytmu serca.
             ("4. Compute metrics", "Button at the bottom",
              "After verification, click Compute metrics. The app calculates: ΔMF (median frequency change - fatigue index), RMS (EMG amplitude), HR (heart rate), RMSSD and SDNN (heart rate variability)."),
             ("5. Analyze results", "Results tab",
-             "Results are shown in a table and charts. ΔMF < 0 indicates muscle fatigue. Export data as CSV using the buttons at the bottom."),
+             "Results are shown in a table and charts. ΔMF < 0 may indicate fatigue; a single contraction should be interpreted with caution. Export data as CSV using the buttons at the bottom."),
             ("6. Dashboard", "Dashboard tab",
              "Upload a combined CSV with results from multiple participants (columns: participant, measurement, contraction, delta_mf, RMSSD…). The dashboard compares participants and visualizes fatigue trends."),
         ]
@@ -1293,7 +1293,7 @@ Odchylenie standardowe interwałów RR - ogólna miara zmienności rytmu serca.
 **ΔMF (Delta Median Frequency)**
 Change in median frequency of the EMG signal from start to end of contraction:
 `ΔMF = (MF_end − MF_start) / MF_start × 100%`
-Negative value → muscle fatigue.
+A negative value may indicate fatigue.
 
 **RMS (Root Mean Square)**
 Measure of EMG signal amplitude - reflects level of muscle activation.

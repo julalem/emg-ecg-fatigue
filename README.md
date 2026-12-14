@@ -45,7 +45,6 @@ and an interactive Streamlit application.
 | `stats.py` | Statistical analysis: descriptive statistics, Wilcoxon signed-rank, Friedman, sign test, Spearman correlation, CV%. |
 | `make_charts.py` | Thesis figures fig1–fig5 (PDF) and `results/per_session_summary.csv`. |
 | `make_mf_timecourse.py` | Thesis figure fig6: MF time course of one participant over three sessions. Needs the raw recordings. |
-| `ecg_waveform_figure.py` | Schematic ECG waveform for the theoretical part (synthetic signal, `results/ecg_wave.pdf`). |
 | `app.py` | Streamlit application (English / Polish interface): upload of recordings, automatic detection, manual correction of the boundaries, metrics, session comparison, multi-participant dashboard, CSV export. |
 | `data/manual_annotations.csv` | Manually annotated contraction boundaries [s] (participant, session, contraction, start, end). |
 | `results/` | Results tables (anonymised, P1–P7) and thesis figures. |
@@ -94,7 +93,6 @@ Without raw data (from the included results):
 python validate_detection.py   # 58/60 detected, median boundary error 0.10 s onset / 0.45 s offset
 python stats.py                # statistical tests
 python make_charts.py          # figures fig1-fig5
-python ecg_waveform_figure.py  # schematic ECG figure
 ```
 
 With raw data in `data/raw/` (full pipeline, regenerates the results tables):

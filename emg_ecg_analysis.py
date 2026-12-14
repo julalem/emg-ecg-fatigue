@@ -41,9 +41,7 @@ def load_participant_map(path=PARTICIPANT_MAP_FILE):
     """
     path = Path(path)
     if not path.exists():
-        raise FileNotFoundError(
-            f"{path} not found. Create it with the columns 'code,participant' "
-            f"(see README), or name the recordings 'P1 - SESSION 1.txt' etc.")
+        return {}   # recordings already named 'P1 - SESSION 1.txt' etc.
     with open(path, newline="", encoding="utf-8") as f:
         return {row["code"].strip(): row["participant"].strip()
                 for row in csv.DictReader(f)}
