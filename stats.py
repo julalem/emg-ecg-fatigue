@@ -188,3 +188,52 @@ n_neg = int((pp["dMF_mean"] < 0).sum())
 result = stats.binomtest(n_neg, len(pp), 0.5, alternative='two-sided')
 print(f"{n_neg} of {len(pp)} participants with mean ΔMF < 0: p = {result.pvalue:.4f}")
 
+# ─────────────────────────────────────────────────────────────────────────────
+print(f"\n{SEP}")
+print("ADDITIONAL RESULTS REPORTED IN THE THESIS")
+print(SEP)
+
+def c1_c3(col):
+    """Contraction 1 vs 3, paired by (participant, session)."""
+    pv = df.pivot_table(index=["participant", "measurement"],
+                        columns="contraction", values=col).dropna()
+    return pv[1], pv[3]
+
+r1, r3 = c1_c3("rms_mean")
+chg = (r3 - r1) / r1 * 100
+print(f"RMS C1->C3: decreased in {(chg < 0).sum()} of {len(chg)} sessions, "
+      f"mean {chg.mean():.1f}%, median {chg.median():.1f}%, "
+      f"range {chg.min():.1f}..{chg.max():.1f}%")
+
+s1, s3 = c1_c3("SDNN")
+w, p = stats.wilcoxon(s1, s3)
+print(f"SDNN C1 vs C3: {s1.mean():.1f} vs {s3.mean():.1f} ms, W={w:.1f}, p={p:.3f}")
+
+rho, p_r = stats.spearmanr(pp["RMSSD_mean"], pp["SDNN_mean"])
+print(f"RMSSD vs SDNN (participant means): rho={rho:.3f}, p={p_r:.3f}")
+
+sd_sess = sess_mean.groupby("participant")["delta_mf"].std().round(1)
+print("SD of dMF session means per participant:")
+print(sd_sess.to_frame("SD_session_means").to_string())
+print(f"Sessions with negative mean dMF: {(sess_mean['delta_mf'] < 0).sum()} of {len(sess_mean)}")
+
+no_p1 = pp.drop(index="P1")
+n_neg = int((no_p1["dMF_mean"] < 0).sum())
+print(f"Sign test without P1 (post hoc): {n_neg}/{len(no_p1)}, "
+      f"p={stats.binomtest(n_neg, len(no_p1), 0.5).pvalue:.3f}")
+
+# MF recovery during rest: end of contraction k vs start of contraction k+1
+rec = []
+for (_, _), g in df.sort_values("contraction").groupby(["participant", "measurement"]):
+    g = g.reset_index(drop=True)
+    for k in range(len(g) - 1):
+        rec.append((g.mf_end[k], g.mf_start[k + 1], g.mf_start[k]))
+rec = np.array(rec)
+d_rec = rec[:, 1] - rec[:, 0]
+w, p = stats.wilcoxon(rec[:, 1], rec[:, 0])
+print(f"MF start(k+1) - MF end(k): mean {d_rec.mean():.1f} Hz, higher in "
+      f"{(d_rec > 0).sum()}/{len(d_rec)} pairs, Wilcoxon p={p:.3f}")
+d_ini = rec[:, 1] - rec[:, 2]
+w, p = stats.wilcoxon(rec[:, 1], rec[:, 2])
+print(f"MF start(k+1) - MF start(k): mean {d_ini.mean():.2f} Hz, Wilcoxon p={p:.2f}")
+

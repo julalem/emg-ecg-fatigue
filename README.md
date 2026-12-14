@@ -105,6 +105,7 @@ python stats.py
 python make_charts.py
 python make_mf_timecourse.py       # figure fig6
 ```
+Some sensitivity checks reported in the thesis (P6 R-peak correction, 50 Hz notch on EMG, onset errors without t = 0) need the raw recordings and are not part of these scripts.
 
 Interactive application:
 
