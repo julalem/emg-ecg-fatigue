@@ -237,3 +237,15 @@ d_ini = rec[:, 1] - rec[:, 2]
 w, p = stats.wilcoxon(rec[:, 1], rec[:, 2])
 print(f"MF start(k+1) - MF start(k): mean {d_ini.mean():.2f} Hz, Wilcoxon p={p:.2f}")
 
+# Participant-level sensitivity check (n = 7)
+print(f"\n{SEP}")
+print("PARTICIPANT-LEVEL TESTS (contractions averaged per participant, n = 7)")
+print(SEP)
+full = df.groupby(["participant", "measurement"]).filter(lambda g: len(g) == 3)
+pm = (full.groupby(["participant", "contraction"])
+          [["rms_mean", "HR", "RMSSD", "SDNN", "delta_mf"]].mean().unstack())
+for col in ["rms_mean", "HR", "RMSSD", "SDNN"]:
+    w, p = stats.wilcoxon(pm[(col, 1)], pm[(col, 3)])
+    print(f"{col} C1 vs C3: W={w:.1f}, p={p:.3f}")
+chi, p = stats.friedmanchisquare(*[pm[("delta_mf", k)] for k in (1, 2, 3)])
+print(f"Friedman dMF: chi2={chi:.2f}, p={p:.3f}")
